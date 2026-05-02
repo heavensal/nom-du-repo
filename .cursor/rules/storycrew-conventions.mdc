@@ -1,0 +1,40 @@
+---
+description: Storycrew — Rails 8, TDD, Tailwind 4, generators-first, domain context
+alwaysApply: true
+---
+
+# Storycrew — agent conventions
+
+## Product context
+
+Storycrew simplifies staffing for event catering: a **catering_service** account creates and manages **events**. **Butlers** linked to that catering service can apply to **manage** an event. A butler can add **servers** to an event. The product evolves toward three interconnected roles that may work for **different** catering services with explicit **permissions**. Priorities: smoother coordination and visibility into **availability**.
+
+When designing features, preserve clear boundaries between catering_service, butler, and server; favor reusable authorization and cross-service relationships over one-off hacks.
+
+## Language and comments
+
+- Write **all code comments and inline documentation in English** only (including when the user speaks French).
+
+## Frontend: Tailwind CSS 4, mobile first
+
+- Use **Tailwind CSS v4** (`@import "tailwindcss"` in `application.tailwind.css`, `@tailwindcss/cli` in build scripts).
+- Style **mobile first**: default classes target small screens; add `sm:`, `md:`, `lg:`, etc. for larger breakpoints. Avoid desktop-first overrides when a mobile-first layout is enough.
+
+## Rails: generators and CLI first
+
+- Prefer **Rails generators and built-in commands** over hand-creating files when Rails can scaffold correctly.
+- Workflow: identify existing stack (e.g. **Devise** for `User`) → run the right generator → adjust migrations/models → `rails db:migrate` (or `db:rollback` when needed).
+- Examples: `rails g devise MODEL`, `rails g migration AddRoleToUsers role:string`, `rails g model`, `rails g controller`, `rails g rspec:model`, etc.
+- Do **not** duplicate generator output by manually creating the same files unless the generator is wrong or insufficient; then edit what was generated.
+
+## TDD: RSpec first, then implementation
+
+- The project follows **TDD**: add or refine **RSpec** examples that describe the desired behavior **before** (or in tight alternation with) production code.
+- Prefer **red → green → refactor**: failing spec that encodes the rule, minimal code to pass, then cleanup.
+- Example: “cannot pick a date in the past” → write a spec that selects yesterday and expects validation or UI failure → implement the restriction.
+- After changing behavior, run the relevant specs (e.g. `bundle exec rspec path/to/spec`) and keep examples **focused and fast** where possible.
+
+## Stack reminders
+
+- **Rails ~> 8.1**, PostgreSQL, **Devise**, Hotwire (Turbo, Stimulus), **RSpec-Rails**, Capybara for system tests.
+- When suggesting commands, use the project’s Ruby/Bundler setup (`bundle exec` where appropriate).
